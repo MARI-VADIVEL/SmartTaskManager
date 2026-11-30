@@ -28,25 +28,11 @@ const request=async params=>{
 };
 
 export const getTasks=async()=>{
-  const query=new URLSearchParams({
-    action:"list"
-  });
-
-  const response=await fetch(
-    `${API}?${query.toString()}`
-  );
-
-  if(!response.ok){
-    throw new Error(
-      `Load tasks failed: ${response.status}`
-    );
+  const tasks=await request({action:"list"});
+  if(!Array.isArray(tasks)){
+    throw new Error("Invalid task list");
   }
-
-  const result=await response.json();
-
-  const data=JSON.parse(result.output);
-
-  return data.data||[];
+  return tasks;
 };
 
 export const createTask=async({
