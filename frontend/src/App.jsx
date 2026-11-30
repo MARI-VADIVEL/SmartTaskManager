@@ -21,6 +21,8 @@ function App(){
   const{
     tasks,
     loading,
+    loadFailed,
+    loadTasks,
     addTask,
     editTask,
     toggleTask,
@@ -156,6 +158,13 @@ function App(){
       <TaskList
         tasks={sortedTasks}
         loading={loading}
+        loadFailed={loadFailed}
+        onRetry={loadTasks}
+        hasTasks={tasks.length>0}
+        onClear={()=>{
+          setSearch("");
+          setFilter("all");
+        }}
         onToggle={toggleTask}
         onEdit={startEdit}
         onDelete={handleDelete}

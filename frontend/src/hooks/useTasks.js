@@ -13,25 +13,27 @@ function useTasks(){
   const [tasks,setTasks]=useState([]);
   const [loading,setLoading]=useState(true);
 
-  const loadTasks=async()=>{
-    try{
-      setLoading(true);
+  const [loadFailed,setLoadFailed]=useState(false);
 
-      const data=await getTasks();
-
+  const loadTasks=()=>getTasks()
+    .then(data=>{
       setTasks(data);
-
-    }catch(error){
+      setLoadFailed(false);
+    })
+    .catch(error=>{
       console.error(error);
-      alert("Failed to load tasks");
-    }finally{
-      setLoading(false);
-    }
-  };
+      setLoadFailed(true);
+    })
+    .finally(()=>setLoading(false));
 
   useEffect(()=>{
     loadTasks();
   },[]);
+
+  const refreshTasks=()=>{
+    setLoading(true);
+    return loadTasks();
+  };
 
   const addTask=async task=>{
     try{
@@ -45,7 +47,7 @@ function useTasks(){
         taskOrder:tasks.length+1
       });
 
-      await loadTasks();
+      await refreshTasks();
 
     }catch(error){
       console.error(error);
@@ -59,7 +61,7 @@ function useTasks(){
 
       await updateTask(task);
 
-      await loadTasks();
+      await refreshTasks();
 
     }catch(error){
       console.error(error);
@@ -81,7 +83,7 @@ function useTasks(){
         newStatus
       );
 
-      await loadTasks();
+      await refreshTasks();
 
     }catch(error){
       console.error(error);
@@ -95,7 +97,7 @@ function useTasks(){
 
       await removeTask(rowId);
 
-      await loadTasks();
+      await refreshTasks();
 
     }catch(error){
       console.error(error);
@@ -107,7 +109,8 @@ function useTasks(){
   return{
     tasks,
     loading,
-    loadTasks,
+    loadFailed,
+    loadTasks:refreshTasks,
     addTask,
     editTask,
     toggleTask,

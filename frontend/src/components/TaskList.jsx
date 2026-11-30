@@ -3,6 +3,10 @@ import TaskCard from "./TaskCard";
 function TaskList({
   tasks,
   loading,
+  loadFailed,
+  onRetry,
+  hasTasks,
+  onClear,
   onToggle,
   onEdit,
   onDelete
@@ -11,6 +15,24 @@ function TaskList({
     return(
       <div className="tasks">
         <p>Loading tasks...</p>
+      </div>
+    );
+  }
+
+  if(loadFailed){
+    return(
+      <div className="empty" role="alert">
+        <h3>Couldn’t load your tasks</h3>
+        <button type="button" onClick={onRetry}>Try again</button>
+      </div>
+    );
+  }
+
+  if(tasks.length===0 && hasTasks){
+    return(
+      <div className="empty">
+        <h3>No matching tasks</h3>
+        <button type="button" onClick={onClear}>Clear search and filters</button>
       </div>
     );
   }

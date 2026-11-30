@@ -22,6 +22,7 @@ function TaskFilters({
       <div className="controls">
         <input
           type="search"
+          aria-label="Search tasks"
           placeholder="Search title, description, category..."
           value={search}
           onChange={e=>setSearch(e.target.value)}
@@ -44,6 +45,7 @@ function TaskFilters({
           <button
             type="button"
             key={item.value}
+            aria-pressed={filter===item.value}
             className={filter===item.value?"activeFilter":""}
             onClick={()=>setFilter(item.value)}
           >
